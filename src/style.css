@@ -706,3 +706,44 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--rust); outline
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+.materials {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.materials-course h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  margin-bottom: 1rem;
+}
+
+.materials-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.materials-columns h4 {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+}
+
+.materials-columns ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.materials-columns li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ink, #173f36);
+  border-bottom-color: color-mix(in srgb, var(--ink, #173f36) 20%, transparent);
+}
+
+.materials-columns a {
+  color: var(--ink, #173f36);
+}
