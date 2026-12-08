@@ -7,7 +7,6 @@ const publications = [
     href: "http://arxiv.org/abs/2609.08978",
     tag: "arXiv:2609.08978",
   },
-  
   {
     year: "2026",
     type: "Preprint",
@@ -101,6 +100,18 @@ const conferences = [
   },
 ];
 
+const spinGeometryMaterials = {
+  course: "Spin Geometry",
+  notes: {
+    title: "Lecture notes",
+    href: "./teaching/spin-geometry/lecture-notes.pdf",
+  },
+  assignments: Array.from({ length: 6 }, (_, i) => ({
+    title: `Take-home assignment ${i + 1}`,
+    href: `./teaching/spin-geometry/assignment-${String(i + 1).padStart(2, "0")}.pdf`,
+  })),
+};
+
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
 export default function Home() {
@@ -112,10 +123,10 @@ export default function Home() {
 
       <header className="site-header">
         <div className="header-inner">
-       <a className="wordmark" href="#top" aria-label="Viktor Majewski, home">
-          <img className="monogram" src="./favicon-mark.svg" alt="" />
-          <span>Viktor Majewski</span>
-        </a>
+          <a className="wordmark" href="#top" aria-label="Viktor Majewski, home">
+            <img className="monogram" src="./favicon-mark.svg" alt="" />
+            <span>Viktor Majewski</span>
+          </a>
           <nav className="nav-links" aria-label="Main navigation">
             <a href="#research">Research</a>
             <a href="#publications">Publications</a>
@@ -134,8 +145,8 @@ export default function Home() {
             <p className="eyebrow">Differential Geometer · University of Waterloo</p>
             <h1>
               <em>Special holonomy and gauge theory</em>
-                <span className="h1-subline"> Moduli spaces, degenerations, and categorified enumerative geometry.</span>
-              </h1>
+              <span className="h1-subline"> Moduli spaces, degenerations, and categorified enumerative geometry.</span>
+            </h1>
             <p className="hero-intro">
               I work in differential geometry and geometric analysis, with a
               focus on special holonomy spaces, gauge theory, calibrated geometry and enumerative invariants.
@@ -178,7 +189,6 @@ export default function Home() {
               I obtained my PhD in 2025 at the Humboldt-Universität zu Berlin under the supervison of  <a href="https://walpu.ski/">Thomas Walpuski</a>. I was a member of the <a href="https://www.math-berlin.de/">BMS</a> and a student representative. 
             </p>
           </aside>
-
         </section>
 
         <section className="statement section-shell" id="research">
@@ -315,6 +325,36 @@ export default function Home() {
                   Analysis I–II at the University of Göttingen.
                 </p>
               </article>
+            </div>
+
+            <div className="materials">
+              <div className="materials-course">
+                <h3>{spinGeometryMaterials.course}</h3>
+                <div className="materials-columns">
+                  <div>
+                    <h4>Lecture notes</h4>
+                    <ul>
+                      <li>
+                        <a href={spinGeometryMaterials.notes.href} target="_blank" rel="noreferrer">
+                          {spinGeometryMaterials.notes.title} (PDF) <Arrow />
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Take-home assignments</h4>
+                    <ul>
+                      {spinGeometryMaterials.assignments.map((a) => (
+                        <li key={a.href}>
+                          <a href={a.href} target="_blank" rel="noreferrer">
+                            {a.title} <Arrow />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
